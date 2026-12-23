@@ -119,7 +119,8 @@ export async function handler(event, context) {
  * Format order data into a clean Telegram message
  */
 function formatTelegramMessage(order) {
-    const { id, timestamp, product, quantity, customer, wilaya, wilayaName, commune, deliveryType, subtotal, shippingFee, total, pendingConfirm, currency } = order;
+    const { id, timestamp, product, quantity, customer, wilaya, wilayaName, commune, deliveryType, subtotal, shippingFee, total, pendingConfirm } = order;
+    const currency = product.currency;
 
     const deliveryLabel = deliveryType === 'domicile' ? '🏠 للمنزل (À domicile)' : '🏢 للمكتب (Stop Desk)';
     const shippingText = pendingConfirm

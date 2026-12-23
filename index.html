@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shop 29 — Boutique en ligne et service d'achat intermédiaire</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="shipping.js"></script>
+    <script src="communes.js"></script>
+</head>
+<body>
+
+    <!-- Parallax Shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+
+    <!-- Header & Brand Banner -->
+    <header>
+        <div class="header-parallax"></div>
+        <div class="header-container">
+            <div class="header-top">
+                <div class="brand-logo-wrapper">
+                    <img id="shopLogo" src="" alt="Online Shop 29 Logo">
+                </div>
+                <div class="brand-info">
+                    <h1 class="brand-title" id="shopNameHeader">Online Shop 29</h1>
+                    <p class="brand-subtitle" id="shopSubtitle">Boutique en ligne et service d'achat intermédiaire</p>
+                </div>
+                <a href="#" id="hubLink" class="header-btn btn-hub">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    الرئيسية
+                </a>
+            </div>
+
+            <div class="header-search-container">
+                <div class="search-box" style="width: 100%;">
+                    <svg class="search-icon" viewBox="0 0 24 24"><path d="M21.71 20.29l-5.19-5.19a7 7 0 1 0-1.42 1.42l5.19 5.19a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.42zm-5.47-7a5.47 5.47 0 1 1-5.47-5.47 5.47 5.47 0 0 1 5.47 5.47z"/></svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن منتج بالاسم أو الرقم...">
+                    <button type="button" id="searchClear" class="search-clear" aria-label="مسح البحث">×</button>
+                </div>
+            </div>
+
+            <!-- Social Communication Bar below logo/title -->
+            <div class="social-links" id="headerSocialLinks">
+                <!-- Instagram, Facebook & WhatsApp buttons injected here -->
+            </div>
+
+            <a href="#" id="deliveryBtn" target="_blank" class="btn-delivery">
+                <svg class="msg-icon" viewBox="0 0 24 24"><path d="M20.55 2.25C14.23 2.25 9 7.46 9 13.79c0 3.99 2.25 7.54 5.59 9.63.2.12.45.17.69.17.22 0 .45-.08.64-.18 1.76-.97 3.04-2.8 3.39-4.97.13-.81-.28-1.58-.83-2.16-.95-.46-2.1-.6-3.18-.23-1.13.4-1.95 1.43-1.69 2.62.18.71 1.16 1.29 2.22 1.05 1.06-.25 2.17-.75 2.94-1.53.52-.52.9-1.13 1.11-1.82.2-.67.3-1.37.28-2.07-.04-.81-.15-1.6-.48-2.32-.19-.34-.38-.69-.56-1.04-.33-.65-.5-1.35-.48-2.09.01-.65.24-1.29.66-1.78.85-.97 1.9-1.48 3.04-1.43 1.18.05 2.29.58 3.04 1.48.44.53.68 1.22.68 1.96 0 1.12-.66 2.12-1.7 2.86.48.15.98.23 1.49.23 6.69 0 11.95-5.26 11.95-11.77C27.68 7.44 22.41 2.25 20.55 2.25"/></svg>
+                Dm pour commander
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Filter Info Bar -->
+        <div class="filters-bar">
+            <div class="filter-info" id="productCount">جاري تحميل المنتجات...</div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Official Store Link Section (replaces QR) -->
+        <section class="official-link-section">
+            <h2>الرابط الرسمي للمتجر</h2>
+            <p style="color: var(--text-muted); margin-bottom: 25px; font-weight: 500;">احفظ الرابط أو شاركه مع عملائك للوصول السريع</p>
+            <div class="official-link-card">
+                <div class="link-display">
+                    <svg class="link-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <code id="officialUrl">https://agent-6b293505d1a3f6f5b6569264--online-shop-29.netlify.app/</code>
+                </div>
+                <div class="link-actions">
+                    <button class="link-btn btn-primary" onclick="openOfficialSite()">فتح الموقع</button>
+                    <button class="link-btn btn-secondary" onclick="copyOfficialLink()">نسخ الرابط</button>
+                </div>
+                <div class="social-links footer-social-links" id="footerSocialLinks">
+                    <!-- Instagram, Facebook & WhatsApp buttons injected here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-img" onclick="openLightbox(document.getElementById('modalImg').src)" title="اضغط للتكبير">
+                    <img id="modalImg" src="" alt="Product">
+                </div>
+                <div class="modal-details">
+                    <div>
+                        <div class="product-category" id="modalCategory">Nails</div>
+                        <h2 class="modal-title" id="modalTitle">اسم المنتج</h2>
+                        <div class="modal-price" id="modalPrice">0 DZD</div>
+                        <p style="color: var(--text-muted); font-size: 1rem; margin-bottom: 30px; line-height: 1.8;">
+                            طلب مباشر عبر منصاتنا الرسمية أو عبر نموذج الطلب السريع. نحن نضمن لك أفضل جودة وأسرع توصيل لجميع ولايات الوطن.
+                        </p>
+                    </div>
+                    <div class="order-options">
+                        <button class="order-btn btn-commander-modal" id="modalCommanderBtn">
+                            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19m0 0a2 2 0 1 00 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>
+                            اضغط هنا للطلب
+                        </button>
+                        <div class="modal-separator">أو</div>
+                        <a href="#" id="modalFbBtn" target="_blank" class="order-btn btn-fb">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            أو طلب عبر فيسبوك
+                        </a>
+                        <div class="modal-separator">أو</div>
+                        <a href="#" id="modalIgBtn" target="_blank" class="order-btn btn-ig">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            أو طلب عبر انستغرام
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal for Image Zoom -->
+    <div class="lightbox-modal" id="lightboxModal" onclick="closeLightboxModal()">
+        <button class="close-lightbox" onclick="closeLightboxModal()">&times;</button>
+        <img class="lightbox-content" id="lightboxImg" src="" alt="Zoomed Image">
+    </div>
+
+    <!-- Order Form Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content order-modal-content">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            <div class="modal-body order-modal-body">
+                <div class="order-product-summary">
+                    <img id="orderProductImg" src="" alt="Product" class="order-product-img">
+                    <div class="order-product-info">
+                        <div class="product-category" id="orderProductCategory">Nails</div>
+                        <h3 class="product-name" id="orderProductTitle">اسم المنتج</h3>
+                        <div class="product-price" id="orderProductPrice">0 DZD</div>
+                    </div>
+                </div>
+                <div class="order-form-container">
+                    <form id="orderForm" class="order-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="orderFirstName">الاسم <span class="required">*</span></label>
+                                <input type="text" id="orderFirstName" name="firstName" required autocomplete="given-name" placeholder="الاسم">
+                            </div>
+                            <div class="form-group">
+                                <label for="orderLastName">اللقب <span class="required">*</span></label>
+                                <input type="text" id="orderLastName" name="lastName" required autocomplete="family-name" placeholder="اللقب">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderPhone">رقم الهاتف <span class="required">*</span></label>
+                            <input type="tel" id="orderPhone" name="phone" required autocomplete="tel" placeholder="مثال: 07XXXXXXXX" pattern="0[5-7][0-9]{8}">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="orderQuantity">الكمية <span class="required">*</span></label>
+                                <input type="number" id="orderQuantity" name="quantity" min="1" value="1" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="orderWilaya">الولاية <span class="required">*</span></label>
+                            <select id="orderWilaya" name="wilaya" required>
+                                <option value="">اختر الولاية</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="communeGroup">
+                            <label for="orderCommune">البلدية <span class="required">*</span></label>
+                            <select id="orderCommune" name="commune" required>
+                                <option value="">اختر البلدية</option>
+                            </select>
+                            <small id="commune-note" class="commune-note"></small>
+                        </div>
+                        <div class="form-group">
+                            <label>نوع التوصيل <span class="required">*</span></label>
+                            <div class="delivery-type-options">
+                                <label class="delivery-option">
+                                    <input type="radio" name="deliveryType" value="stopDesk" checked>
+                                    <span class="delivery-option-label">
+                                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 13.25V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5.75"/><path d="M3 9l9-7 9 7"/><path d="M15 13V19"/></svg>
+                                        للمكتب (Stop Desk)
+                                    </span>
+                                </label>
+                                <label class="delivery-option">
+                                    <input type="radio" name="deliveryType" value="domicile">
+                                    <span class="delivery-option-label">
+                                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                        للمنزل (À domicile)
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="order-summary" id="orderSummary">
+                            <div class="summary-row">
+                                <span>سعر المنتج × الكمية</span>
+                                <span id="summarySubtotal">0 DZD</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>التوصيل</span>
+                                <span id="summaryShipping">يُؤكّد عند الاتصال</span>
+                            </div>
+                            <div class="summary-row summary-total">
+                                <span>Prix total</span>
+                                <span id="summaryTotal">0 DZD</span>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit-order" id="submitOrderBtn">إرسال الطلب</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmationModal">
+        <div class="modal-content confirmation-modal-content">
+            <div class="confirmation-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2>تم إرسال طلبكم بنجاح</h2>
+            <p>سيتم التواصل معكم لتأكيد الطلب قبل الإرسال.</p>
+            <div class="confirmation-details" id="confirmationDetails"></div>
+            <div class="confirmation-actions">
+                <button class="link-btn btn-secondary" onclick="copyOrderSummary()">نسخ ملخص الطلب</button>
+                <a id="confirmationWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="link-btn btn-primary" style="background: #25D366; border-color: #25D366; color: #FFFFFF;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    إرسال عبر WhatsApp
+                </a>
+            </div>
+            <button class="link-btn btn-secondary" style="margin-top: 15px;" onclick="closeConfirmationModal(); window.scrollTo({top: 0, behavior: 'smooth'});">الرئيسية</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Online Shop 29. Boutique en ligne et service d'achat intermédiaire. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- Products Data & Script -->
+    <script type="module">
+        import CONFIG from './config.js';
+
+        // Set Header info from config
+        const shopLogo = document.getElementById('shopLogo');
+        shopLogo.src = CONFIG.logoImage;
+        // Logo fallback: try ./images/logo.jpg then ./assets/logo.jpg, then show circular beige/marble placeholder
+        shopLogo.onerror = function() {
+            if (this.src.includes('./images/logo.jpg')) {
+                this.src = './assets/logo.jpg';
+            } else {
+                this.style.display = 'none';
+                this.parentElement.classList.add('logo-fallback');
+            }
+        };
+        document.getElementById('shopNameHeader').textContent = CONFIG.shopName;
+        document.getElementById('shopSubtitle').textContent = CONFIG.tagline;
+        document.getElementById('hubLink').href = CONFIG.hubUrl;
+        document.getElementById('deliveryBtn').href = CONFIG.hubUrl;
+        document.getElementById('officialUrl').textContent = CONFIG.hubUrl;
+
+        // Build social buttons (Instagram + Facebook + WhatsApp)
+        function createSocialButtons(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            // Facebook
+            const fbBtn = document.createElement('a');
+            fbBtn.href = CONFIG.social.facebook;
+            fbBtn.target = '_blank';
+            fbBtn.rel = 'noopener noreferrer';
+            fbBtn.className = 'social-btn social-btn-fb';
+            fbBtn.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                Facebook
+            `;
+            container.appendChild(fbBtn);
+
+            // Instagram
+            const igBtn = document.createElement('a');
+            igBtn.href = CONFIG.social.instagram;
+            igBtn.target = '_blank';
+            igBtn.rel = 'noopener noreferrer';
+            igBtn.className = 'social-btn social-btn-ig';
+            igBtn.innerHTML = `
+                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+            `;
+            container.appendChild(igBtn);
+
+            // WhatsApp
+            const waBtn = document.createElement('a');
+            waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+            waBtn.target = '_blank';
+            waBtn.rel = 'noopener noreferrer';
+            waBtn.className = 'social-btn social-btn-wa';
+            waBtn.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                WhatsApp (${CONFIG.whatsappDisplay})
+            `;
+            container.appendChild(waBtn);
+        }
+
+        // Initialize social buttons in header and footer
+        createSocialButtons('headerSocialLinks');
+        createSocialButtons('footerSocialLinks');
+
+        let allProducts = [];
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('./products.json?v=20261222', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Network response was not ok');
+                const data = await response.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    allProducts = data;
+                } else {
+                    throw new Error('Empty or invalid products data');
+                }
+            } catch (error) {
+                console.warn("Failed to load products.json:", error);
+                allProducts = [];
+            }
+            renderProducts(allProducts);
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            document.getElementById('productCount').textContent = `عرض ${products.length} منتج`;
+
+            products.forEach((p) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = (e) => {
+                    if (e.target.closest('.btn-commander')) return;
+                    openProductModal(p.id);
+                };
+                card.innerHTML = `
+                    <div class="product-img-wrapper">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${p.category}</div>
+                        <h3 class="product-name">${p.name}</h3>
+                        <div class="product-price">${p.price} ${p.currency || CONFIG.currency}</div>
+                        <button class="btn-commander" data-id="${p.id}" onclick="event.stopPropagation(); openOrderForm('${p.id}')">Commander</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // 3D Tilt Effect
+                card.addEventListener('mousemove', (e) => {
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+                });
+            });
+
+            // Scroll Reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
+        }
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const scrolled = window.pageYOffset;
+            const shape1 = document.querySelector('.shape-1');
+            const shape2 = document.querySelector('.shape-2');
+            const headerParallax = document.querySelector('.header-parallax');
+            if (shape1) shape1.style.transform = `translateY(${scrolled * 0.2}px) rotate(${scrolled * 0.1}deg)`;
+            if (shape2) shape2.style.transform = `translateY(${scrolled * -0.1}px) rotate(${scrolled * -0.05}deg)`;
+            if (headerParallax) headerParallax.style.transform = `translateY(${scrolled * 0.06}px)`;
+        });
+
+        // Smooth scroll to top for "الرئيسية"
+        document.getElementById('hubLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Search listener (header search)
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = allProducts.filter(p =>
+                p.name.toLowerCase().includes(term) ||
+                p.category.toLowerCase().includes(term) ||
+                p.id.toString().includes(term) ||
+                (p.color && p.color.toLowerCase().includes(term)) ||
+                (p.style && p.style.toLowerCase().includes(term))
+            );
+            renderProducts(filtered);
+        });
+
+        // Clear search (X button)
+        searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            searchInput.focus();
+            renderProducts(allProducts);
+        });
+
+        window.openProductModal = function(id) {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('modalImg').src = p.image;
+            document.getElementById('modalTitle').textContent = p.name;
+            document.getElementById('modalCategory').textContent = p.category;
+            document.getElementById('modalPrice').textContent = `${p.price} ${p.currency || CONFIG.currency}`;
+
+            document.getElementById('modalFbBtn').href = CONFIG.social.facebook;
+            document.getElementById('modalIgBtn').href = CONFIG.social.instagram;
+
+            // Set up Commander button in modal
+            document.getElementById('modalCommanderBtn').onclick = () => {
+                closeModal();
+                openOrderForm(p.id);
+            };
+
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeModal = function() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        window.openOrderForm = function(id) {
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
+
+            // Populate product info
+            document.getElementById('orderProductImg').src = p.image;
+            document.getElementById('orderProductCategory').textContent = p.category;
+            document.getElementById('orderProductTitle').textContent = p.name;
+            document.getElementById('orderProductPrice').textContent = `${p.price} ${p.currency || CONFIG.currency}`;
+
+            // Store current product ID for submission
+            document.getElementById('orderForm').dataset.productId = p.id;
+
+            // Populate wilaya select
+            const wilayaSelect = document.getElementById('orderWilaya');
+            wilayaSelect.innerHTML = '<option value="">اختر الولاية</option>';
+            if (window.ANDERSON_RATES) {
+                Object.keys(window.ANDERSON_RATES).sort((a, b) => parseInt(a) - parseInt(b)).forEach(code => {
+                    const wilaya = window.ANDERSON_RATES[code];
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = wilaya.name;
+                    if (code === '29') option.selected = true; // Default Mascara
+                    wilayaSelect.appendChild(option);
+                });
+            }
+
+            // Populate communes for default wilaya (29)
+            populateCommunes('29');
+
+            // Reset form
+            document.getElementById('orderForm').reset();
+            document.getElementById('orderQuantity').value = 1;
+            // Default to stopDesk (first radio)
+            document.querySelector('input[name="deliveryType"][value="stopDesk"]').checked = true;
+
+            // Initialize commune field state based on default delivery type
+            updateCommuneField();
+
+            // Update totals
+            updateOrderSummary(p.price);
+
+            // Show modal
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeOrderModal = function() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        window.openLightbox = function(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeLightboxModal = function() {
+            document.getElementById('lightboxModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        window.updateOrderSummary = function(productPrice) {
+            const qty = parseInt(document.getElementById('orderQuantity').value) || 1;
+            const wilayaCode = document.getElementById('orderWilaya').value;
+            const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'domicile';
+
+            const subtotal = productPrice * qty;
+            document.getElementById('summarySubtotal').textContent = `${subtotal.toLocaleString()} ${CONFIG.currency}`;
+
+            let shippingFee = 0;
+            let pendingConfirm = false;
+
+            if (wilayaCode && window.getShippingFee) {
+                const result = window.getShippingFee(wilayaCode, deliveryType);
+                shippingFee = result.fee || 0;
+                pendingConfirm = result.pendingConfirm || false;
+            }
+
+            if (pendingConfirm) {
+                document.getElementById('summaryShipping').textContent = 'يُؤكّد عند الاتصال';
+                document.getElementById('summaryTotal').textContent = 'يُؤكّد عند الاتصال';
+            } else {
+                document.getElementById('summaryShipping').textContent = `${shippingFee.toLocaleString()} ${CONFIG.currency}`;
+                const total = subtotal + shippingFee;
+                document.getElementById('summaryTotal').textContent = `${total.toLocaleString()} ${CONFIG.currency}`;
+            }
+        }
+
+        // Event listeners for live total calculation
+        document.getElementById('orderQuantity').addEventListener('input', () => {
+            const productPrice = parseFloat(document.getElementById('orderProductPrice').textContent) || 0;
+            updateOrderSummary(productPrice);
+        });
+
+        document.getElementById('orderWilaya').addEventListener('change', () => {
+            const productPrice = parseFloat(document.getElementById('orderProductPrice').textContent) || 0;
+            updateOrderSummary(productPrice);
+        });
+
+        document.querySelectorAll('input[name="deliveryType"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                const productPrice = parseFloat(document.getElementById('orderProductPrice').textContent) || 0;
+                updateOrderSummary(productPrice);
+                updateCommuneField();
+            });
+        });
+
+        // Commune field: update when wilaya changes
+        document.getElementById('orderWilaya').addEventListener('change', () => {
+            const productPrice = parseFloat(document.getElementById('orderProductPrice').textContent) || 0;
+            updateOrderSummary(productPrice);
+            populateCommunes(document.getElementById('orderWilaya').value);
+        });
+
+        // Populate communes for selected wilaya
+        function populateCommunes(wilayaCode) {
+            const communeSelect = document.getElementById('orderCommune');
+            communeSelect.innerHTML = '<option value="">اختر البلدية</option>';
+            if (wilayaCode && window.COMMUNES_BY_WILAYA && window.COMMUNES_BY_WILAYA[wilayaCode]) {
+                window.COMMUNES_BY_WILAYA[wilayaCode].forEach(commune => {
+                    const option = document.createElement('option');
+                    option.value = commune;
+                    option.textContent = commune;
+                    communeSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Update commune field state based on delivery type
+        function updateCommuneField() {
+            const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'domicile';
+            const communeSelect = document.getElementById('orderCommune');
+            const communeLabel = document.querySelector('label[for="orderCommune"]');
+            const communeNote = document.getElementById('commune-note');
+
+            if (deliveryType === 'domicile') {
+                // Enable commune for domicile (home delivery)
+                populateCommunes(document.getElementById('orderWilaya').value);
+                communeSelect.disabled = false;
+                communeSelect.required = true;
+                if (communeLabel) communeLabel.innerHTML = 'البلدية <span class="required">*</span>';
+                // Hide/empty the note
+                if (communeNote) communeNote.textContent = '';
+            } else {
+                // Disable commune for stopDesk (office pickup)
+                communeSelect.disabled = true;
+                communeSelect.value = '';
+                communeSelect.required = false;
+                if (communeLabel) communeLabel.innerHTML = 'البلدية';
+                // Show note
+                if (communeNote) communeNote.textContent = 'البلدية متاحة فقط عند التوصيل للمنزل';
+            }
+        }
+
+        // Form submission
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const productId = form.dataset.productId;
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            const firstName = document.getElementById('orderFirstName').value.trim();
+            const lastName = document.getElementById('orderLastName').value.trim();
+            const phone = document.getElementById('orderPhone').value.trim();
+            const quantity = parseInt(document.getElementById('orderQuantity').value) || 1;
+            const wilayaCode = document.getElementById('orderWilaya').value;
+            const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'domicile';
+            const commune = document.getElementById('orderCommune').value;
+
+            // Validate commune for domicile (home delivery)
+            if (deliveryType === 'domicile' && !commune) {
+                alert('يرجى اختيار البلدية للتوصيل للمنزل (À domicile)');
+                return;
+            }
+
+            if (!firstName || !lastName || !phone || !wilayaCode) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            // Phone validation
+            if (!/^0[5-7][0-9]{8}$/.test(phone)) {
+                alert('رقم الهاتف غير صالح. يجب أن يكون بصيغة 07XXXXXXXX أو 06XXXXXXXX أو 05XXXXXXXX');
+                return;
+            }
+
+            const productPrice = product.price;
+            const subtotal = productPrice * quantity;
+            let shippingFee = 0;
+            let pendingConfirm = false;
+
+            if (window.getShippingFee) {
+                const result = window.getShippingFee(wilayaCode, deliveryType);
+                shippingFee = result.fee || 0;
+                pendingConfirm = result.pendingConfirm || false;
+            }
+
+            const total = pendingConfirm ? null : subtotal + shippingFee;
+
+            const order = {
+                id: 'ORD-' + Date.now(),
+                timestamp: new Date().toISOString(),
+                product: {
+                    id: product.id,
+                    name: product.name,
+                    category: product.category,
+                    price: productPrice,
+                    currency: product.currency || CONFIG.currency
+                },
+                quantity: quantity,
+                customer: {
+                    firstName: firstName,
+                    lastName: lastName,
+                    phone: phone
+                },
+                wilaya: wilayaCode,
+                wilayaName: window.ANDERSON_RATES?.[wilayaCode]?.name || 'غير معروف',
+                commune: commune,
+                deliveryType: deliveryType,
+                subtotal: subtotal,
+                shippingFee: shippingFee,
+                total: total,
+                pendingConfirm: pendingConfirm,
+                status: 'pending'
+            };
+
+            // Save to localStorage
+            const pendingOrders = JSON.parse(localStorage.getItem('pending_orders') || '[]');
+            pendingOrders.push(order);
+            localStorage.setItem('pending_orders', JSON.stringify(pendingOrders));
+
+            // POST to config.orderEndpoint if exists
+            if (CONFIG.orderEndpoint) {
+                try {
+                    await fetch(CONFIG.orderEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(order)
+                    });
+                } catch (err) {
+                    console.warn('Failed to send order to endpoint:', err);
+                }
+            }
+
+            // Close order modal and show confirmation
+            closeOrderModal();
+            showConfirmationModal(order);
+        });
+
+        window.showConfirmationModal = function(order) {
+            const details = document.getElementById('confirmationDetails');
+            const wilayaName = order.wilayaName;
+            const communeName = order.commune || '';
+            const deliveryLabel = order.deliveryType === 'domicile' ? ' للمنزل' : ' للمكتب';
+            const shippingText = order.pendingConfirm ? 'يُؤكّد عند الاتصال' : order.shippingFee.toLocaleString() + ' ' + order.product.currency;
+            const totalText = order.pendingConfirm ? 'يُؤكّد عند الاتصال' : order.total.toLocaleString() + ' ' + order.product.currency;
+
+            // Build delivery text with commune for domicile (home delivery)
+            let deliveryText = `${wilayaName}${deliveryLabel}`;
+            if (order.deliveryType === 'domicile' && communeName) {
+                deliveryText = `${wilayaName} - ${communeName}${deliveryLabel}`;
+            }
+
+            details.innerHTML = `
+                <div class="confirmation-item"><strong>رقم الطلب:</strong> ${order.id}</div>
+                <div class="confirmation-item"><strong>المنتج:</strong> ${order.product.name}</div>
+                <div class="confirmation-item"><strong>الكمية:</strong> ${order.quantity}</div>
+                <div class="confirmation-item"><strong>المجموع:</strong> ${order.subtotal.toLocaleString()} ${order.product.currency}</div>
+                <div class="confirmation-item"><strong>التوصيل:</strong> ${deliveryText} - ${shippingText}</div>
+                <div class="confirmation-item"><strong>Prix total:</strong> ${totalText}</div>
+                <div class="confirmation-item"><strong>العميل:</strong> ${order.customer.firstName} ${order.customer.lastName}</div>
+                <div class="confirmation-item"><strong>الهاتف:</strong> ${order.customer.phone}</div>
+            `;
+
+            // Store order for copy function
+            window.lastOrder = order;
+
+            // Format WhatsApp prefilled message
+            const waMessage = encodeURIComponent(
+                `=== طلب جديد ${order.id} ===\n` +
+                `المنتج: ${order.product.name}\n` +
+                `الكمية: ${order.quantity}\n` +
+                `المجموع: ${order.subtotal.toLocaleString()} ${order.product.currency}\n` +
+                `التوصيل: ${deliveryText} - ${shippingText}\n` +
+                `Prix total: ${totalText}\n` +
+                `العميل: ${order.customer.firstName} ${order.customer.lastName}\n` +
+                `الهاتف: ${order.customer.phone}`
+            );
+            document.getElementById('confirmationWhatsAppBtn').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMessage}`;
+
+            document.getElementById('confirmationModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        window.closeConfirmationModal = function() {
+            document.getElementById('confirmationModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        window.copyOrderSummary = function() {
+            const order = window.lastOrder;
+            if (!order) return;
+
+            const wilayaName = order.wilayaName;
+            const communeName = order.commune || '';
+            const deliveryLabel = order.deliveryType === 'domicile' ? ' للمنزل' : ' للمكتب';
+            const shippingText = order.pendingConfirm ? 'يُؤكّد عند الاتصال' : order.shippingFee.toLocaleString() + ' ' + order.product.currency;
+            const totalText = order.pendingConfirm ? 'يُؤكّد عند الاتصال' : order.total.toLocaleString() + ' ' + order.product.currency;
+
+            // Build delivery text with commune for domicile (home delivery)
+            let deliveryText = `${wilayaName}${deliveryLabel}`;
+            if (order.deliveryType === 'domicile' && communeName) {
+                deliveryText = `${wilayaName} - ${communeName}${deliveryLabel}`;
+            }
+
+            const summary = `=== ملخص طلب ${order.id} ===
+المنتج: ${order.product.name}
+الكمية: ${order.quantity}
+سعر الوحدة: ${order.product.price.toLocaleString()} ${order.product.currency}
+المجموع: ${order.subtotal.toLocaleString()} ${order.product.currency}
+التوصيل: ${deliveryText} - ${shippingText}
+Prix total: ${totalText}
+العميل: ${order.customer.firstName} ${order.customer.lastName}
+الهاتف: ${order.customer.phone}
+========================`;
+
+            navigator.clipboard.writeText(summary).then(() => {
+                alert('تم نسخ ملخص الطلب بنجاح!');
+            }).catch(() => {
+                prompt('انسخ الملخص يدوياً:', summary);
+            });
+        }
+
+        window.openOfficialSite = function() {
+            window.open(CONFIG.hubUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        window.copyOfficialLink = function() {
+            const url = CONFIG.hubUrl;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('تم نسخ الرابط الرسمي بنجاح!');
+            }).catch(() => {
+                prompt('انسخ الرابط يدوياً:', url);
+            });
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const productModal = document.getElementById('productModal');
+            const orderModal = document.getElementById('orderModal');
+            const confirmationModal = document.getElementById('confirmationModal');
+            if (event.target === productModal) {
+                closeModal();
+            }
+            if (event.target === orderModal) {
+                closeOrderModal();
+            }
+            if (event.target === confirmationModal) {
+                closeConfirmationModal();
+            }
+        }
+
+        loadProducts();
+    </script>
+<!-- BOUTIQUE_BG_START -->
+<style id="boutique-bg-style">
+  html, body { background-color: transparent !important; }
+  #boutique-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.26;
+  }
+  .boutique-item {
+    position: absolute;
+    color: #9E8667;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-weight: 700;
+    white-space: nowrap;
+    user-select: none;
+    line-height: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #boutique-bg-layer { opacity: 0.18; }
+  }
+</style>
+<script id="boutique-bg-script">
+(() => {
+  if (document.getElementById("boutique-bg-layer")) return;
+  const layer = document.createElement("div");
+  layer.id = "boutique-bg-layer";
+  layer.setAttribute("aria-hidden", "true");
+
+  const phrases = [
+    "مرحبا بكم",
+    "أسعار هايلة",
+    "Bienvenue",
+    "Prix doux",
+    "Welcome",
+    "Great deals"
+  ];
+
+  const icons = [
+    '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>',
+    '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8c-2-3-5-3-5-1s3 2 5 1zm0 0c2-3 5-3 5-1s-3 2-5 1z"/></svg>',
+    '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="10" width="6" height="10" rx="1.5"/><path d="M10.5 10V6h3v4"/></svg>'
+  ];
+
+  // توليد عشوائي حتمي لضمان ظهور كل الكلمات الستة والرموز بتوزيع مبعثر متوازن
+  let seed = 292026;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const cols = 6, rows = 5;
+  const pool = [];
+  for (let i = 0; i < cols * rows; i++) {
+    if (i % 2 === 0) {
+      pool.push({ kind: "text", val: phrases[i % phrases.length] });
+    } else {
+      pool.push({ kind: "icon", val: icons[i % icons.length] });
+    }
+  }
+
+  // خلط pool باستخدام Fisher-Yates حتمي
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  let idx = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const item = pool[idx++];
+      const el = document.createElement("div");
+      el.className = "boutique-item";
+      el.style.left = (c / cols * 100 + rand() * 8 - 4) + "%";
+      el.style.top = (r / rows * 100 + rand() * 6 - 3) + "%";
+      el.style.fontSize = (1.1 + rand() * 0.6) + "rem";
+      el.style.transform = "rotate(" + (rand() * 14 - 7) + "deg)";
+      el.style.opacity = 0.7 + rand() * 0.3;
+      if (item.kind === "text") {
+        el.textContent = item.val;
+      } else {
+        el.innerHTML = item.val;
+      }
+      layer.appendChild(el);
+    }
+  }
+
+  document.body.appendChild(layer);
+})();
+</script>
+<!-- BOUTIQUE_BG_END -->
+</body>
+</html>
+
+

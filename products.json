@@ -1,0 +1,152 @@
+[
+  {
+    "id": "prod-01",
+    "name": "Matte White French Square Nails",
+    "category": "Nails",
+    "color": "Matte White",
+    "style": "Square French",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147285_y.jpg"
+  },
+  {
+    "id": "prod-02",
+    "name": "Berry Pink & Lilac Almond Nails Duo",
+    "category": "Nails",
+    "color": "Berry Pink & Lilac",
+    "style": "Almond Duo",
+    "price": 300,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147284_y.jpg"
+  },
+  {
+    "id": "prod-03",
+    "name": "Crimson French Tip Almond Nails",
+    "category": "Nails",
+    "color": "Nude & Crimson",
+    "style": "French Almond",
+    "price": 400,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147283_y.jpg"
+  },
+  {
+    "id": "prod-04",
+    "name": "Cocoa & Espresso Duo Coffin Nails",
+    "category": "Nails",
+    "color": "Cocoa & Espresso",
+    "style": "Coffin",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147274_y.jpg"
+  },
+  {
+    "id": "prod-05",
+    "name": "Crimson & Wine Duo Almond Nails",
+    "category": "Nails",
+    "color": "Crimson & Wine",
+    "style": "Almond",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147275_y.jpg"
+  },
+  {
+    "id": "prod-06",
+    "name": "Peach French Tip Press-On Nails",
+    "category": "Nails",
+    "color": "Peach",
+    "style": "French Tip",
+    "price": 600,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147276_y.jpg"
+  },
+  {
+    "id": "prod-07",
+    "name": "Fluffy Volume Cluster Lashes Set",
+    "category": "Lashes",
+    "color": "Black",
+    "style": "Cluster Trays",
+    "price": 1000,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147277_y.jpg"
+  },
+  {
+    "id": "prod-08",
+    "name": "Nude Glossy Almond Press-On Nails Box",
+    "category": "Nails",
+    "color": "Soft Nude Peach",
+    "style": "Almond Box",
+    "price": 1000,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147278_y.jpg"
+  },
+  {
+    "id": "prod-09",
+    "name": "Triple Liquid Eyeliner Set (2.5ml)",
+    "category": "Eyeliners",
+    "color": "Black & Burgundy",
+    "style": "3-Pack Liquid",
+    "price": 200,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147279_y.jpg"
+  },
+  {
+    "id": "prod-10",
+    "name": "Multi-Color Star Acne Patches Pack",
+    "category": "Patches",
+    "color": "Multi-Color Stars",
+    "style": "5-Sheet Pack",
+    "price": 100,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147280_y.jpg"
+  },
+  {
+    "id": "prod-11",
+    "name": "Rose Pink French Tip Press-On Nails",
+    "category": "Nails",
+    "color": "Rose Pink",
+    "style": "French Tip",
+    "price": 600,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147281_y.jpg"
+  },
+  {
+    "id": "prod-12",
+    "name": "3D Floral & Pearl Press-On Nails Kit",
+    "category": "Nails",
+    "color": "Pastel Mix",
+    "style": "Salon Kit",
+    "price": 750,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147282_y.jpg"
+  },
+  {
+    "id": "prod-13",
+    "name": "Amber Brown Almond Press-On Nails",
+    "category": "Nails",
+    "color": "Amber Brown",
+    "style": "Almond",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147271_y.jpg"
+  },
+  {
+    "id": "prod-14",
+    "name": "Deep Burgundy Almond Press-On Nails",
+    "category": "Nails",
+    "color": "Deep Burgundy",
+    "style": "Almond",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147272_y.jpg"
+  },
+  {
+    "id": "prod-15",
+    "name": "Classic Cherry Red Almond Press-On Nails",
+    "category": "Nails",
+    "color": "Cherry Red",
+    "style": "Almond",
+    "price": 500,
+    "currency": "DZD",
+    "image": "./images/photo_5861735730697147273_y.jpg"
+  }
+]
